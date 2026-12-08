@@ -1,6 +1,6 @@
 #include <iostream>
 #include <string>
-#include "snatch/snatch.hh"
+#include "snatch.hh"
 
 #include <CLI/CLI.hpp>
 
