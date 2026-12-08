@@ -1,6 +1,7 @@
 #include <iostream>
 // #include <filesystem>
 #include <string>
+#include "snatch/snatch.hh"
 
 #include <CLI/CLI.hpp>
 
@@ -25,7 +26,8 @@ int main(int argc, char** argv)
 	CLI::App* snatch = cli.add_subcommand("snatch", "Start wiping waste files");
 	bool snatch_strict = false; // get user perm before change /dir
 	bool snatch_log = false;	// make log file in pwd w file diff
-	std::string dest = "bin"; // bin or path	fs::path?
+	std::string snatch_dest = "bin"; // bin or path	fs::path?
+	std::string snatch_root = "??????";   // start search dir	fs::path? 						!!!!! FILL IN !!!!!
 	// ask perm b4 change
 	snatch->add_flag(
 		"-s,--strict",
@@ -38,10 +40,15 @@ int main(int argc, char** argv)
 		snatch_log,
 		"Create log file in PWD showing changes"
 	);
-
+	// start search dir
+	snatch->add_flag(
+		"-r,--root",
+		snatch_root,
+		"Root search directory"
+	)
 	snatch->add_option(
 		"-d,--dest",
-		dest,
+		snatch_dest,
 		"Set waste file removal destination"
 	);
 
@@ -53,9 +60,19 @@ int main(int argc, char** argv)
 
 	// run commands
 	if (*snatch) {
-		std::cout << "snatch\n";
-		if (snatch_strict) std::cout << "s strict\n";
-		if (snatch_log) std::cout << "s log\n";
+		int r_snatch = snatch(
+			// dest
+			// root
+			// strict
+			// log
+			// go
+			snatch_dest,
+			snatch_root,
+			snatch_strict,
+			snatch_log,
+			go
+		);
+		return r_snatch;
 	}
 
 
