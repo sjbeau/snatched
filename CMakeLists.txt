@@ -12,7 +12,8 @@ FetchContent_MakeAvailable(CLI11)
 
 add_executable(snatched
 	src/main.cc
-	src/snatch/snatch.cc
+	src/snatch.cc
+	src/platform.cc
 )
 target_compile_features(snatched PRIVATE cxx_std_17)
 target_link_libraries(snatched PRIVATE CLI11::CLI11)
