@@ -57,7 +57,8 @@ int main(int argc, char** argv)
 
 
 	// run commands
-	if (*snatch) {
+	if (*snatch)
+	{
 		int r_snatch = snatch(
 			// dest
 			// root
