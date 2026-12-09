@@ -1,5 +1,7 @@
 #include "platform.hh"
+#include <iostream>
 #include <string>
+#include <cstdlib>
 
 // return platform name
 std::string getP()
@@ -15,7 +17,8 @@ std::string getP()
 	#elif defined(__FreeBSD__)
 		return "bsd"
 	#else
-		return "other"
+		std::cerr << "OS not recognised.";
+		std::exit(1);
 	#endif
 	
 }
