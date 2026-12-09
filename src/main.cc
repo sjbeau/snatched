@@ -59,7 +59,7 @@ int main(int argc, char** argv)
 	// run commands
 	if (*snatch)
 	{
-		int r_snatch = snatch(
+		int r_snatch = doSnatch(
 			// dest
 			// root
 			// strict
