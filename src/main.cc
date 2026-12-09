@@ -43,7 +43,7 @@ int main(int argc, char** argv)
 		"-r,--root",
 		snatch_root,
 		"Root search directory"
-	)
+	);
 	snatch->add_option(
 		"-d,--dest",
 		snatch_dest,
