@@ -39,7 +39,7 @@ int main(int argc, char** argv)
 		"Create log file in PWD showing changes"
 	);
 	// start search dir
-	snatch->add_flag(
+	snatch->add_option(
 		"-r,--root",
 		snatch_root,
 		"Root search directory"
