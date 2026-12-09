@@ -8,5 +8,5 @@ int doSnatch(
 	bool go
 )
 {
-	
+	return 0;
 }
