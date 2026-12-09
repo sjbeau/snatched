@@ -2,7 +2,7 @@
 #include <string>
 
 // return platform name
-static std::string getP()
+std::string getP()
 {
 	// find platform and return name
 	// names: win mac linux bsd other
