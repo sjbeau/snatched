@@ -9,16 +9,16 @@ std::string getP()
 	// find platform and return name
 	// names: win mac linux bsd other
 	#if defined(_WIN32)
-		return "win"
+		return "win";
 	#elif defined(__APPLE__) && defined(__MACH__)
-		return "mac"
+		return "mac";
 	#elif defined(__linux__)
-		return "linux"
+		return "linux";
 	#elif defined(__FreeBSD__)
-		return "bsd"
+		return "bsd";
 	#else
 		std::cerr << "OS not recognised.";
 		std::exit(1);
 	#endif
-	
+
 }
