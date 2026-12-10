@@ -2,6 +2,10 @@
 #include <iostream>
 #include <string>
 #include <cstdlib>
+#include <filesystem>
+#include <system_error>
+
+namespace fs = std::filesystem;
 
 // return platform name
 std::string getP()
