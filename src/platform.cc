@@ -21,8 +21,7 @@ std::string getP()
 	#elif defined(__FreeBSD__)
 		return "bsd";
 	#else
-		std::cerr << "OS not recognised.";
+		std::cerr << "OS not recognised.\n";
 		std::exit(1);
 	#endif
-
 }
