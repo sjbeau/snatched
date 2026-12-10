@@ -1,2 +1,10 @@
 #pragma once
-#include <string>
+#include <filesystem>
+#include <system_error>
+
+namespace fs = std::filesystem;
+
+// fs actions
+bool rmF(const fs::path& f, std::error_code& e);
+bool rmDir(const fs::path& d, std::error_code& e);
+bool mvFD(const fs::path& ifd, const fs::path& ofd, std::error_code& e);
