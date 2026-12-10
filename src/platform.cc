@@ -1,5 +1,4 @@
 #include "platform.hh"
-#include <iostream>
 #include <string>
 #include <cstdlib>
 #include <filesystem>
