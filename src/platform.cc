@@ -32,10 +32,9 @@ bool mvFD(const fs::path& ifd, const fs::path& ofd, std::error_code& e)
 }
 
 
-// all config stuff
 
 // get config dir
-static fs::path confDir() 
+fs::path confDir() 
 {
 	fs::path cDir;
 	#ifdef _WIN32 // windows
