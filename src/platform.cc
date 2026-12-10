@@ -8,7 +8,7 @@
 namespace fs = std::filesystem;
 
 // return platform name
-std::string getP()
+static std::string getP()
 {
 	// find platform and return name
 	// names: win mac linux bsd other
