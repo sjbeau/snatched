@@ -21,6 +21,7 @@ int main(int argc, char** argv)
 
 	// SNATCH
 	// snatch cmd setup
+	// TODO: convert strings that should be paths to fs::path
 	CLI::App* snatch = cli.add_subcommand("snatch", "Start wiping waste files");
 	bool snatch_strict = false; // get user perm before change /dir
 	bool snatch_log = false;	// make log file in pwd w file diff
