@@ -1,4 +1,5 @@
 #include "snatch.hh"
+#include <string>
 
 int doSnatch(
 	const std::string& dest, // crap files dest
