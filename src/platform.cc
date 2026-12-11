@@ -1,5 +1,4 @@
 #include "platform.hh"
-#include <cstdlib>
 #include <filesystem>
 #include <system_error>
 #include <stdexcept>
