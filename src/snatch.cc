@@ -49,7 +49,7 @@ bool doSnatch(
 						<< " | is "
 						<< std::get<std::string>(wi[1])
 						<< " at "
-						<< std::get<fs::path(wi[2]).string()
+						<< std::get<fs::path>(wi[2]).string()
 						<< '\n';
 		}
 	}
