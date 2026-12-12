@@ -12,7 +12,7 @@ namespace fs = std::filesystem;
 // exit if not supported os
 static std::string getOS()
 {
-	#ifdef defined(_WIN32)
+	#if defined(_WIN32)
 		return "win";
 	#elif defined(__APPLE__) && defined(__MACH__)
 		return "mac";
@@ -25,11 +25,11 @@ static std::string getOS()
 		std::exit(1);
 }
 
+const std::string os = getOS();
 
 // get config dir
 fs::path confDir() 
 {
-	std::string os = getOS();
 	fs::path cDir;
 	if (os == "win")
 	{
