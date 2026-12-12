@@ -87,18 +87,15 @@ std::vector<fs::path> getRoots()
 	else if (os == "mac")
 	{
 		cache = envPath("XDG_CACHE_HOME");
-		if (!cache)
+		if (!cache && const char*home = envPath("HOME"))
 		{
-			if (const char*home = envPath("HOME"))
-			{
-				cache = *home/"Library"/"Caches";
-			}
+			cache = *home/"Library"/"Caches";
 		}
 	}
 	else // linux,bsd
 	{
 		cache = envPath("XDG_CACHE_HOME");
-		if (const char*home = envPath("HOME"))
+		if (!cache && const char*home = envPath("HOME"))
 		{
 			cache = *home/".cache";
 		}
