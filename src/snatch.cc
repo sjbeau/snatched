@@ -1,9 +1,10 @@
 #include "snatch.hh"
-#include <string>
+#include <filesystem>
+namespace fs = std::filesystem;
 
 int doSnatch(
-	const std::string& dest, // crap files dest
-	const std::string& root, // start search dir
+	const fs::path& dest, // crap files dest
+	const fs::path& root, // start search dir
 	bool strict,
 	bool log,
 	bool go
