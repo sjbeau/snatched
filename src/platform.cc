@@ -2,8 +2,29 @@
 #include <filesystem>
 #include <system_error>
 #include <stdexcept>
+#include <string>
+#include <cstdlib>
 
 namespace fs = std::filesystem;
+
+// return os as str
+// win,mac,linux,bsd
+// exit if not supported os
+static std::string getOS()
+{
+	#ifdef defined(_WIN32)
+		return "win";
+	#elif defined(__APPLE__) && defined(__MACH__)
+		return "mac";
+	#elif defined(__linux__)
+		return "linux";
+	#elif defined(__FreeBSD__)
+		return "bsd";
+	#else
+		std::cerr << "Unsupported OS :(\n";
+		std::exit(1);
+}
+
 
 // get config dir
 fs::path confDir() 
