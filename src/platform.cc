@@ -25,6 +25,7 @@ static std::string getOS()
 	#else
 		std::cerr << "Unsupported OS :(\n";
 		std::exit(1);
+	#endif
 }
 
 const std::string os = getOS();
