@@ -25,7 +25,7 @@ int main(int argc, char** argv)
 	CLI::App* snatch = cli.add_subcommand("snatch", "Start wiping waste files");
 	bool snatch_strict = false; // get user perm before change /dir
 	bool snatch_log = false;	// make log file in pwd w file diff
-	std::string snatch_dest = "bin"; // bin or path
+	std::string snatch_dest = "/bin"; // bin or path
 	std::string snatch_root = "??????";   // start search dir		 						!!!!! FILL IN !!!!!
 	// ask perm b4 change
 	snatch->add_flag(
