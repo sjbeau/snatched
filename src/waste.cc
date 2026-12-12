@@ -29,8 +29,23 @@ static std::vector<std::vector<std::variant<fs::path,std::string>>> dirContent(c
 	return entries;
 }
 
-std::vector<std::vector<std::variant<int, std::string, fs::path>>> eval(const fs::path& dir)
+std::vector<std::vector<std::variant<int,std::string,fs::path>>> eval(const fs::path& dir)
 {
 	const auto content = dirContent(dir);
-	
+	std::vector<std::vector<std::variant<int,std::string,fs::path>>> wasteInfo;
+
+	// apply id num to
+	int id = 1;
+	for (auto& e : content)
+	{
+		std::vector<std::variant<int,std::string,fs::path>> waste;
+		waste.push_back(id);
+		waste.push_back(e[0]);
+		waste.push_back(e[1]);
+
+		wasteInfo.push_back(waste);
+		++id;
+	}
+
+	return wasteInfo;
 }
