@@ -79,11 +79,7 @@ static std::optional<fs::path> envPath(const char*nm)
 std::vector<fs::path> getRoots()
 {
 	std::optional<fs::path> cache;
-	if (os == "win")
-	{
-		cache = envPath("LOCALAPPDATA");
-		if (!cache) throw std::runtime_error("Couldn't get APPDATA :(");
-	}
+	if (os == "win") cache = envPath("LOCALAPPDATA");
 	else if (os == "mac")
 	{
 		cache = envPath("XDG_CACHE_HOME");
