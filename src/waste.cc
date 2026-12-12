@@ -40,8 +40,8 @@ std::vector<std::vector<std::variant<int,std::string,fs::path>>> eval(const fs::
 	{
 		std::vector<std::variant<int,std::string,fs::path>> waste;
 		waste.push_back(id);
-		waste.push_back(e[0]);
-		waste.push_back(e[1]);
+		waste.emplace_back(std::get<fs::path>(e[0]));
+		waste.emplace_back(std::get<std::string>(e[1]));
 
 		wasteInfo.push_back(waste);
 		++id;
