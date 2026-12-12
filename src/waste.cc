@@ -16,11 +16,11 @@ static std::vector<std::vector<std::variant<fs::path,std::string>>> dirContent(c
 
 		// get entry type
 		if (entry.is_directory()) fOrD = "dir";
-		else if (entry.is_regular_file()) fOrd = "file";
+		else if (entry.is_regular_file()) fOrD = "file";
 		else continue;
 
 		// entry data to append
-		std::vector<std::variant<fs::path,std::string> eData;
+		std::vector<std::variant<fs::path,std::string>> eData;
 		eData.push_back(entry.path());
 		eData.push_back(fOrD);
 
