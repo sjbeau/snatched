@@ -29,8 +29,8 @@ int main(int argc, char** argv)
 	CLI::App* snatch = cli.add_subcommand("snatch", "Start wiping waste files");
 	bool snatch_strict = false; // get user perm before change /dir
 	bool snatch_log = false;	// make log file in pwd w file diff
-	fs::path snatch_dest = "/bin"; // bin or path
-	std::vector<fs::path> snatch_root = "??????";   // start search dir		 						!!!!! FILL IN !!!!!
+	fs::path snatch_dest = "/bin"; // `/bin` or path	/bin mocks path - not real path
+	std::vector<fs::path> snatch_roots = "??????";   // start search dir		 						!!!!! FILL IN !!!!!
 
 	// ask perm b4 change
 	snatch->add_flag(
@@ -47,7 +47,7 @@ int main(int argc, char** argv)
 	// start search dir
 	snatch->add_option(
 		"-r,--root",
-		snatch_root,
+		snatch_roots,
 		"Root search directory"
 	);
 	snatch->add_option(
@@ -72,7 +72,7 @@ int main(int argc, char** argv)
 			// log
 			// go
 			snatch_dest,
-			snatch_root,
+			snatch_roots,
 			snatch_strict,
 			snatch_log,
 			go
