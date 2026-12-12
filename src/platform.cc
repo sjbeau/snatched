@@ -8,7 +8,6 @@
 #include <optional>
 
 namespace fs = std::filesystem;
-namespace opt = std::optional;
 
 // return os as str
 // win,mac,linux,bsd
@@ -69,7 +68,7 @@ fs::path confDir()
 
 
 // convert env to path
-static std::opt<fs::path> envPath(const char*nm)
+static std::optional<fs::path> envPath(const char*nm)
 {
 	if (const char*env = std::getenv(nm); env && *env) return fs::path(env);
 	return std::nullopt;
@@ -79,7 +78,7 @@ static std::opt<fs::path> envPath(const char*nm)
 // only one root now, but can expand later
 std::vector<fs::path> getRoots()
 {
-	std::opt<fs::path> cache;
+	std::optional<fs::path> cache;
 	if (os == "win") cache = envPath("LOCALAPPDATA");
 	else if (os == "mac")
 	{
@@ -110,17 +109,17 @@ fs::path getBin()
 	}
 	else if (os == "mac")
 	{
-		std::opt<fs::path> home = envPath("HOME");
+		std::optional<fs::path> home = envPath("HOME");
 		if (!home || home->empty()) throw std::runtime_error("Couldn't get HOME :(");
 
 		return *home/".Trash";
 	}
 	else // linux,bsd
 	{
-		std::opt<fs::path> dataHome = envPath("XDG_DATA_HOME"); // ~/.local/share
+		std::optional<fs::path> dataHome = envPath("XDG_DATA_HOME"); // ~/.local/share
 		if (dataHome && !dataHome->empty() && dataHome->is_absolute()) return *dataHome/"Trash"; // check datahome exists properly + return
 
-		std::opt<fs::path> home = envPath("HOME"); // backup go home
+		std::optional<fs::path> home = envPath("HOME"); // backup go home
 		if (!home || home->empty()) throw std::runtime_error("Couldn't get HOME :(");
 		return *home/".local"/"share"/"Trash";
 	}
