@@ -3,7 +3,7 @@
 #include <vector>
 namespace fs = std::filesystem;
 
-int doSnatch(
+bool doSnatch(
 	const fs::path& dest, // crap files dest
 	const std::vector<fs::path>& root, // start search dir
 	bool strict,
@@ -11,5 +11,5 @@ int doSnatch(
 	bool go
 )
 {
-	return 0;
+	return true;
 }
