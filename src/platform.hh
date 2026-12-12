@@ -1,5 +1,7 @@
 #pragma once
 #include <filesystem>
+#include <vector>
 
-// conf
 fs::path confDir();
+
+std::vector<fs::path> getRoot();
