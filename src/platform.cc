@@ -105,7 +105,7 @@ fs::path getBin()
 {
 	if (os == "win")
 	{
-		binDir = "win"; // placeholder, replaced by doSnatch
+		return "win"; // placeholder
 	}
 	else if (os == "mac")
 	{
