@@ -1,10 +1,13 @@
 #include "waste.hh"
-#include <filesystem>
+#include <vector>
+#include <variant>
+#include <string>
 
+#include <filesystem>
 namespace fs = std::filesystem;
 
 
-bool eval(fs::path& f)
+std::vector<std::vector<std::variant<int, std::string, fs::path>>> eval(const fs::path& dir)
 {
-	return false;
+	
 }
