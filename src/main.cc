@@ -67,19 +67,27 @@ int main(int argc, char** argv)
 	// run commands
 	if (*snatch)
 	{
-		int r_snatch = doSnatch(
-			// dest
-			// root
-			// strict
-			// log
-			// go
-			snatch_dest,
-			snatch_roots,
-			snatch_strict,
-			snatch_log,
-			go
-		);
-		return r_snatch;
+		try
+		{
+			int r_snatch = doSnatch(
+				// dest
+				// root
+				// strict
+				// log
+				// go
+				snatch_dest,
+				snatch_roots,
+				snatch_strict,
+				snatch_log,
+				go
+			);
+			return r_snatch;
+		}
+		catch (const std::exception& e)
+		{
+			std::cerr << "Err: " << e.what() << '\n';
+			return 1;
+		}
 	}
 
 
