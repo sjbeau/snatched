@@ -5,6 +5,7 @@
 #include <string>
 #include <cstdlib>
 #include <vector>
+#include <optional>
 
 namespace fs = std::filesystem;
 
@@ -63,4 +64,48 @@ fs::path confDir()
 	if (e) throw fs::filesystem_error("Couldn't create config dir",cDir,e);
 
 	return cDir;
+}
+
+
+// convert env to path
+static std::optional<fs::path> envPath(const char*nm)
+{
+	;;
+}
+
+// returns vector of dirs to search
+// only one root now, but can expand later
+std::vector<fs::path> getRoot()
+{
+	std::vector<fs::path> roots;
+	const char*cache;
+	if (os == "win")
+	{
+		cache = envPath("LOCALAPPDATA");
+		if (!cache) throw std::runtime_error("Couldn't get APPDATA :(");
+		roots = { cache };
+	}
+	else if (os == "mac")
+	{
+		cache = std::envPath("XDG_CACHE_HOME");
+		if (!cache)
+		{
+			if (const char*home = envPath("HOME"))
+			{
+				cache = *home/"Library"/"Caches";
+			}
+		}
+		roots = { cache };
+	}
+	else // linux,bsd
+	{
+		cache = envPath("XDG_CACHE_HOME");
+		if (const char*home = envPath("HOME"))
+		{
+			cache = *home/".cache";
+		}
+		roots = { cache };
+	}
+	if (roots) return roots;
+	else throw std::runtime_error("No roots found");
 }
