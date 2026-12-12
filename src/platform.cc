@@ -30,15 +30,14 @@ static std::string getOS()
 const std::string os = getOS();
 
 // get config dir
-// TODO: rename vars like `base` better
 fs::path confDir() 
 {
 	fs::path cDir;
 	if (os == "win")
 	{
-		const char* base = std::getenv("APPDATA");
-		if (!base) throw std::runtime_error("Couldn't get APPDATA :(");
-		cDir = fs::path(base)/"snatched";
+		const char* appdat = std::getenv("APPDATA");
+		if (!appdat) throw std::runtime_error("Couldn't get APPDATA :(");
+		cDir = fs::path(appdat)/"snatched";
 	}
 	else if (os == "mac")
 	{
@@ -48,8 +47,8 @@ fs::path confDir()
 	}
 	else // linux + bsd
 	{
-		const char* base = std::getenv("XDG_CONFIG_HOME");
-		if (base && *base) cDir = fs::path(base)/"snatched";
+		const char* cfg = std::getenv("XDG_CONFIG_HOME");
+		if (cfg && *cfg) cDir = fs::path(cfg)/"snatched";
 		else
 		{
 			const char* home = std::getenv("HOME");
