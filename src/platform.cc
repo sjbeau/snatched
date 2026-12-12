@@ -29,18 +29,22 @@ static std::string getOS()
 // get config dir
 fs::path confDir() 
 {
+	std::string os = getOS();
 	fs::path cDir;
-	#ifdef _WIN32 // windows
+	if (os == "win")
+	{
 		const char* base = std::getenv("APPDATA");
 		if (!base) throw std::runtime_error("Couldn't get APPDATA :(");
 		cDir = fs::path(base)/"snatched";
-
-	#elif defined(__APPLE__) && defined(__MACH__) // mac
+	}
+	else if (os == "mac")
+	{
 		const char* home = std::getenv("HOME");
 		if (!home) throw std::runtime_error("Couldn't get HOME :(");
 		cDir = fs::path(home)/"Library"/"Application Support"/"snatched";
-
-	#elif defined (__linux__) || defined(__FreeBSD__) // linux + bsd
+	}
+	else // linux + bsd
+	{
 		const char* base = std::getenv("XDG_CONFIG_HOME");
 		if (base && *base) cDir = fs::path(base)/"snatched";
 		else
@@ -49,10 +53,7 @@ fs::path confDir()
 			if (!home) throw std::runtime_error("Couldn't get HOME :(");
 			cDir = fs::path(home)/".config"/"snatched";
 		}
-
-	#else
-		throw std::runtime_error("Unknown OS");
-	#endif
+	}
 
 	// create config dir if not exists
 	std::error_code e;
