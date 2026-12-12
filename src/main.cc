@@ -6,6 +6,7 @@
 namespace fs = std::filesystem;
 
 #include "snatch.hh"
+#include "platform.hh"
 
 #include <CLI/CLI.hpp> // licenses/CLI11
 
@@ -30,7 +31,7 @@ int main(int argc, char** argv)
 	bool snatch_strict = false; // get user perm before change /dir
 	bool snatch_log = false;	// make log file in pwd w file diff
 	fs::path snatch_dest = "/bin"; // `/bin` or path	/bin mocks path - not real path
-	std::vector<fs::path> snatch_roots = "??????";   // start search dir		 						!!!!! FILL IN !!!!!
+	std::vector<fs::path> snatch_roots = getRoots();   // start search dirs
 
 	// ask perm b4 change
 	snatch->add_flag(
