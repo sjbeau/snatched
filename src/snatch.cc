@@ -17,7 +17,7 @@ TODO
 */
 
 bool doSnatch(
-	const fs::path& dest, // crap files dest
+	fs::path dest, // crap files dest
 	const std::vector<fs::path>& roots, // start search dir
 	bool strict,
 	bool log,
