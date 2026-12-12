@@ -5,7 +5,7 @@ namespace fs = std::filesystem;
 
 bool doSnatch(
 	const fs::path& dest, // crap files dest
-	const std::vector<fs::path>& root, // start search dir
+	const std::vector<fs::path>& roots, // start search dir
 	bool strict,
 	bool log,
 	bool go
