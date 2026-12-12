@@ -23,6 +23,7 @@ int main(int argc, char** argv)
 	// def flags
 	// cli.add_flag("-f,--flag", flag, "description");
 	cli.add_flag("-g,--go", go, "Don't confirm anything, just go");
+	// TODO flag to perm rm waste instead of going to bin | -p?
 
 
 	// SNATCH
