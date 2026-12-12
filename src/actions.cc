@@ -26,5 +26,5 @@ bool mvFD(const fs::path& ifd, const fs::path& ofd, std::error_code& e)
 {
 	e.clear();
 	fs::rename(ifd,ofd,e);
-	return !ec;
+	return !e;
 }
