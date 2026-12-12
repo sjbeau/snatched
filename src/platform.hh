@@ -4,4 +4,4 @@
 
 fs::path confDir();
 
-std::vector<fs::path> getRoot();
+std::vector<fs::path> getRoots();

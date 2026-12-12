@@ -75,7 +75,7 @@ static std::optional<fs::path> envPath(const char*nm)
 
 // returns vector of dirs to search
 // only one root now, but can expand later
-std::vector<fs::path> getRoot()
+std::vector<fs::path> getRoots()
 {
 	std::vector<fs::path> roots;
 	const char*cache;
