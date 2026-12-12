@@ -27,7 +27,7 @@ bool doSnatch(
 	// loop thru roots clearing files
 	for (fs::path root : roots)
 	{
-		if (!root) throw std::runtime_error("root not found " + root.string());
+		if (!fs::exists(root)) throw std::runtime_error("root not found " + root.string());
 	}
 
 	return true;
