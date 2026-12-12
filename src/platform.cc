@@ -70,24 +70,23 @@ fs::path confDir()
 // convert env to path
 static std::optional<fs::path> envPath(const char*nm)
 {
-	;;
+	if (const char*env = std::getenv(nm); env && *env) return fs::path(env);
+	return std::nullopt;
 }
 
 // returns vector of dirs to search
 // only one root now, but can expand later
 std::vector<fs::path> getRoots()
 {
-	std::vector<fs::path> roots;
-	const char*cache;
+	std::optional<fs::path> cache;
 	if (os == "win")
 	{
 		cache = envPath("LOCALAPPDATA");
 		if (!cache) throw std::runtime_error("Couldn't get APPDATA :(");
-		roots = { cache };
 	}
 	else if (os == "mac")
 	{
-		cache = std::envPath("XDG_CACHE_HOME");
+		cache = envPath("XDG_CACHE_HOME");
 		if (!cache)
 		{
 			if (const char*home = envPath("HOME"))
@@ -95,7 +94,6 @@ std::vector<fs::path> getRoots()
 				cache = *home/"Library"/"Caches";
 			}
 		}
-		roots = { cache };
 	}
 	else // linux,bsd
 	{
@@ -104,8 +102,7 @@ std::vector<fs::path> getRoots()
 		{
 			cache = *home/".cache";
 		}
-		roots = { cache };
 	}
-	if (roots) return roots;
-	else throw std::runtime_error("No roots found");
+	if (*cache) return { *cache };
+	throw std::runtime_error("No roots found");
 }
