@@ -4,6 +4,7 @@
 #include <stdexcept>
 #include <string>
 #include <cstdlib>
+#include <vector>
 
 namespace fs = std::filesystem;
 
@@ -28,6 +29,7 @@ static std::string getOS()
 const std::string os = getOS();
 
 // get config dir
+// TODO: rename vars like `base` better
 fs::path confDir() 
 {
 	fs::path cDir;
