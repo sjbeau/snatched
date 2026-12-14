@@ -22,8 +22,8 @@ static std::vector<std::vector<std::variant<fs::path,std::string>>> dirContent(c
 
 		// entry data to append
 		std::vector<std::variant<fs::path,std::string>> eData;
-		eData.push_back(entry.path());
 		eData.push_back(fOrD);
+		eData.push_back(entry.path());
 
 		entries.push_back(eData);
 	}
@@ -41,8 +41,8 @@ bool eval(const fs::path& dir, const fs::path& dest)
 	{
 		std::vector<std::variant<int,std::string,fs::path>> waste;
 		waste.push_back(id);
-		waste.emplace_back(std::get<fs::path>(e[0]));
-		waste.emplace_back(std::get<std::string>(e[1]));
+		waste.emplace_back(std::get<std::string>(e[0]));
+		waste.emplace_back(std::get<fs::path>(e[1]));
 
 		wasteInfo.push_back(waste);
 		++id;
