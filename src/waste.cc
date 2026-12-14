@@ -37,8 +37,22 @@ bool eval(const fs::path& root, const fs::path& dest)
 
 	// apply id num to
 	int id = 1;
+	// separate loops 1 for dirs 1 for files
+	//		so when outputting: shows dirs first then files
 	for (auto& e : content)
 	{
+		if (std::get<std::string>(e[0]) != "dir") continue; // check for dir
+		std::vector<std::variant<int,std::string,fs::path>> dirInfo;
+		dirInfo.push_back(id);
+		dirInfo.emplace_back(std::get<std::string>(e[0]));
+		dirInfo.emplace_back(std::get<fs::path>(e[1]));
+
+		dir.push_back(dirInfo);
+		++id;
+	}
+	for (auto& e : content)
+	{
+		if (std::get<std::string>(e[0]) != "file") continue; // check for file
 		std::vector<std::variant<int,std::string,fs::path>> dirInfo;
 		dirInfo.push_back(id);
 		dirInfo.emplace_back(std::get<std::string>(e[0]));
