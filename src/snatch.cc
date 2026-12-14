@@ -37,22 +37,7 @@ bool doSnatch(
 	{
 		if (!fs::exists(root)) throw std::runtime_error("root not found " + root.string());
 
-		std::cout << "Waste files for root " << root << ":\n\n";
-		// omds
-		// vector of waste files as vector with id num, and location
-		std::vector<std::vector<std::variant<int, std::string, fs::path>>> waste = eval(root);
-		
-		// each waste item
-		for (auto& wi : waste)
-		{
-			std::cout << std::get<int>(wi[0])
-						<< " | is "
-						<< std::get<std::string>(wi[2])
-						<< " at "
-						<< std::get<fs::path>(wi[1]).string()
-						<< '\n';
-		}
-	}
+		eval(root);
 
 	return true;
 }

@@ -29,7 +29,7 @@ static std::vector<std::vector<std::variant<fs::path,std::string>>> dirContent(c
 	return entries;
 }
 
-std::vector<std::vector<std::variant<int,std::string,fs::path>>> eval(const fs::path& dir)
+bool eval(const fs::path& dir)
 {
 	const auto content = dirContent(dir);
 	std::vector<std::vector<std::variant<int,std::string,fs::path>>> wasteInfo;
@@ -47,5 +47,5 @@ std::vector<std::vector<std::variant<int,std::string,fs::path>>> eval(const fs::
 		++id;
 	}
 
-	return wasteInfo;
+	return true;
 }
