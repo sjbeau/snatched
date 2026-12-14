@@ -48,7 +48,5 @@ bool eval(const fs::path& dir, const fs::path& dest)
 		++id;
 	}
 
-	std::cout << ""
-
 	return true;
 }
