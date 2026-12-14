@@ -36,6 +36,6 @@ bool doSnatch(
 		if (!fs::exists(root)) throw std::runtime_error("root not found " + root.string());
 
 		eval(root, dest);
-
+	}
 	return true;
 }
