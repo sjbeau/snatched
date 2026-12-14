@@ -8,4 +8,4 @@
 #include <filesystem>
 namespace fs = std::filesystem;
 
-bool eval(const fs::path& dir, const fs::path& dest);
+bool eval(const fs::path& root, const fs::path& dest);

@@ -30,9 +30,9 @@ static std::vector<std::vector<std::variant<fs::path,std::string>>> dirContent(c
 	return entries;
 }
 
-bool eval(const fs::path& dir, const fs::path& dest)
+bool eval(const fs::path& root, const fs::path& dest)
 {
-	const auto content = dirContent(dir);
+	const auto content = dirContent(root);
 	std::vector<std::vector<std::variant<int,std::string,fs::path>>> dir;
 
 	// apply id num to
