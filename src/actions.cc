@@ -62,7 +62,7 @@ static std::vector<std::vector<std::variant<fs::path,std::string>>> dirContent(c
 // dir first
 // file second
 // other types ignored
-bool eval(const fs::path& root, const fs::path& dest)
+std::vector<std::vector<std::variant<int,std::string,fs::path>>> eval(const fs::path& root, const fs::path& dest)
 {
 	const auto content = dirContent(root);
 	std::vector<std::vector<std::variant<int,std::string,fs::path>>> dir;
@@ -71,6 +71,7 @@ bool eval(const fs::path& root, const fs::path& dest)
 	int id = 1;
 	// separate loops 1 for dirs 1 for files
 	//		so when outputting: shows dirs first then files
+	// dirs
 	for (auto& e : content)
 	{
 		if (std::get<std::string>(e[0]) != "dir") continue; // check for dir
@@ -82,6 +83,7 @@ bool eval(const fs::path& root, const fs::path& dest)
 		dir.push_back(dirInfo);
 		++id;
 	}
+	// files
 	for (auto& e : content)
 	{
 		if (std::get<std::string>(e[0]) != "file") continue; // check for file
@@ -94,5 +96,5 @@ bool eval(const fs::path& root, const fs::path& dest)
 		++id;
 	}
 
-	return true;
+	return dir; // vector of all dir content
 }
