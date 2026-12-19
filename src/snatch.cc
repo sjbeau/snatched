@@ -10,6 +10,7 @@ namespace fs = std::filesystem;
 
 #include "platform.hh"
 #include "waste.hh"
+#include "actions.hh"
 
 /*
 TODO
