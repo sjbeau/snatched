@@ -2,6 +2,8 @@
 #include <vector>
 #include <stdexcept>
 #include <string>
+#include <variant>
+#include <iostream>
 
 #include <filesystem>
 namespace fs = std::filesystem;
@@ -35,7 +37,16 @@ bool doSnatch(
 	{
 		if (!fs::exists(root)) throw std::runtime_error("root not found " + root.string());
 
-		eval(root, dest);
+		std::vector<std::vector<std::variant<int,std::string,fs::path>>> dirContents = eval(root, dest);
+		for (std::vector entry : dirContents) // temp to go thru each outputting finding
+		{
+			std::cout <<  std::get<int>(entry[0])
+						<< " is "
+						<< std::get<std::string>(entry[1])
+						<< " at "
+						<< std::get<fs::path>(entry[2])
+						<< '\n';
+		}
 	}
 	return true;
 }
