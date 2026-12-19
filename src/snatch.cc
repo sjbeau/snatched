@@ -42,7 +42,7 @@ bool doSnatch(
 		for (std::vector entry : dirContents) // temp to go thru each outputting finding
 		{
 			std::cout <<  std::get<int>(entry[0])
-						<< " is "
+						<< " | "
 						<< std::get<std::string>(entry[1])
 						<< " at "
 						<< std::get<fs::path>(entry[2])
