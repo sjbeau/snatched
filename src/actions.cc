@@ -57,8 +57,8 @@ static std::vector<std::vector<std::variant<fs::path,std::string>>> dirContent(c
 
 		if (fOrD == "dir" && recursive)
 		{
-			auto recursiveC = dirContent(std::get<fs::path>(entry[0]), true);
-			recursiveC.push_back(entries);
+			auto recursiveC = dirContent(entry.path(), true);
+			entries.push_back(recursiveC);
 		}
 	}
 	return entries;
