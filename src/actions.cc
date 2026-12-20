@@ -6,6 +6,8 @@
 #include <variant>
 #include <string>
 
+#include <iostream> // temp
+
 namespace fs = std::filesystem;
 
 // include err codes
@@ -55,10 +57,13 @@ static std::vector<std::vector<std::variant<fs::path,std::string>>> dirContent(c
 
 		entries.push_back(eData);
 
+		// if recursive, call self for all directories
+		// lets itself look down all branches of a dir
 		if (fOrD == "dir" && recursive)
 		{
+			// call self + append to back
 			auto recursiveC = dirContent(entry.path(), true);
-			entries.push_back(recursiveC);
+			for (auto recursiveE : recursiveC) entries.push_back(recursiveE);
 		}
 	}
 	return entries;
