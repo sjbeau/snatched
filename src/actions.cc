@@ -70,7 +70,7 @@ static std::vector<std::vector<std::variant<fs::path,std::string>>> dirContent(c
 // other types ignored
 std::vector<std::vector<std::variant<int,std::string,fs::path>>> eval(const fs::path& root, bool recursive)
 {
-	const auto content = dirContent(root);
+	const auto content = dirContent(root, recursive);
 	std::vector<std::vector<std::variant<int,std::string,fs::path>>> dir;
 
 	// apply id num to
