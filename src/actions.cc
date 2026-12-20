@@ -36,7 +36,7 @@ bool mvFD(const fs::path& ifd, const fs::path& ofd, std::error_code& e)
 
 
 // returns paths and types to all dir entries
-static std::vector<std::vector<std::variant<fs::path,std::string>>> dirContent(const fs::path& dir)
+static std::vector<std::vector<std::variant<fs::path,std::string>>> dirContent(const fs::path& dir, bool recursive)
 {
 	std::vector<std::vector<std::variant<fs::path,std::string>>> entries;
 	for (const fs::directory_entry& entry : fs::directory_iterator(dir))
@@ -62,7 +62,7 @@ static std::vector<std::vector<std::variant<fs::path,std::string>>> dirContent(c
 // dir first
 // file second
 // other types ignored
-std::vector<std::vector<std::variant<int,std::string,fs::path>>> eval(const fs::path& root)
+std::vector<std::vector<std::variant<int,std::string,fs::path>>> eval(const fs::path& root, bool recursive)
 {
 	const auto content = dirContent(root);
 	std::vector<std::vector<std::variant<int,std::string,fs::path>>> dir;

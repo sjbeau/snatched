@@ -38,7 +38,7 @@ bool doSnatch(
 	{
 		if (!fs::exists(root)) throw std::runtime_error("root not found " + root.string());
 
-		std::vector<std::vector<std::variant<int,std::string,fs::path>>> dirContents = eval(root);
+		std::vector<std::vector<std::variant<int,std::string,fs::path>>> dirContents = eval(root, true);
 		for (std::vector entry : dirContents) // temp to go thru each outputting finding
 		{
 			std::cout <<  std::get<int>(entry[0])
