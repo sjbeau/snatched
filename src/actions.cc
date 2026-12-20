@@ -73,7 +73,7 @@ static std::vector<std::vector<std::variant<fs::path,std::string>>> dirContent(c
 // dir first
 // file second
 // other types ignored
-std::vector<std::vector<std::variant<int,std::string,fs::path>>> eval(const fs::path& root, bool recursive)
+std::vector<std::vector<std::variant<int,std::string,fs::path>>> getDirInfo(const fs::path& root, bool recursive)
 {
 	const auto content = dirContent(root, recursive);
 	std::vector<std::vector<std::variant<int,std::string,fs::path>>> dir;
