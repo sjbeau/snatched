@@ -54,6 +54,12 @@ static std::vector<std::vector<std::variant<fs::path,std::string>>> dirContent(c
 		eData.push_back(entry.path());
 
 		entries.push_back(eData);
+
+		if (fOrD == "dir" && recursive)
+		{
+			auto recursiveC = dirContent(std::get<fs::path>(entry[0]), true);
+			recursiveC.push_back(entries);
+		}
 	}
 	return entries;
 }
